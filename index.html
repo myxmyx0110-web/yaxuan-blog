@@ -71,6 +71,24 @@
   100%{opacity:.83;transform:translateY(0) rotate(var(--tilt))}
 }
 </style>
+<style>
+/* The overlay shares the banner image's crop at each breakpoint. */
+h1 .banner-glints{position:absolute;inset:0 0 0;width:100%;height:120%;top:50%;transform:translateY(-50%);pointer-events:none;mix-blend-mode:screen}
+.banner-shine{opacity:0;animation:banner-sweep 4.8s ease-in-out both}
+.banner-twinkle{opacity:0;transform-box:fill-box;transform-origin:center;animation:banner-glint 3.2s ease-in-out var(--glint-delay) both}
+@keyframes banner-sweep{
+  0%,10%{opacity:0;transform:translateX(-130px)}
+  23%{opacity:.64}
+  56%{opacity:.62}
+  71%,100%{opacity:0;transform:translateX(1050px)}
+}
+@keyframes banner-glint{
+  0%,12%,69%,100%{opacity:0;transform:scale(.4) rotate(-12deg)}
+  37%{opacity:.94;transform:scale(1) rotate(5deg)}
+}
+@media(max-width:700px){h1 .banner-glints{height:106%}}
+@media(prefers-reduced-motion:reduce){h1 .banner-glints{display:none}}
+</style>
 </head>
 <body id="home">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" focusable="false"><defs><symbol id="pixel-bunny-head" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#733f62" d="M3 0h3v1h1v5h2V1h1V0h3v1h1v6h1v2h1v5h-1v1h-2v1H3v-1H1v-1H0V9h1V7h1V1h1z"/>
@@ -90,7 +108,38 @@
     <span><i data-icon="heart"></i> Welcome to my little space <b>♡</b></span>
     <time id="clock"></time>
   </div>
-  <h1><img src="hero.webp" fetchpriority="high" width="2181" height="721" alt="Yaxuan’s Blog · 毛雅瑄的个人主页"></h1>
+  <h1><img src="hero.webp" fetchpriority="high" width="2181" height="721" alt="Yaxuan’s Blog · 毛雅瑄的个人主页">
+  <svg class="banner-glints" viewBox="0 -27 1380 370" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="banner-title-edge"><path d="M64 193Q70 179 110 167Q93 149 117 118L148 104Q182 89 198 115L190 139Q215 122 244 130L522 119Q540 120 551 106Q540 96 552 88Q567 78 583 88Q599 101 586 125L614 121Q644 85 696 83Q736 80 750 103Q767 86 787 98Q802 111 794 129Q815 115 846 131Q866 118 898 124Q926 130 912 163L892 207Q871 247 837 250Q804 253 793 233Q790 227 795 215L755 210Q650 237 598 213Q581 227 532 215L226 231Q193 231 180 214Q157 252 105 251Q64 253 58 227Q53 210 64 193Z"/></clipPath>
+      <linearGradient id="banner-foil" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="37%" stop-color="#ffd6ee" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#fff4fc" stop-opacity=".92"/>
+        <stop offset="54%" stop-color="#fff" stop-opacity=".86"/>
+        <stop offset="72%" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="banner-halo">
+        <stop stop-color="#fff" stop-opacity=".85"/>
+        <stop offset="55%" stop-color="#ffe2f4" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#ffc8e2" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="banner-star-glint" viewBox="-16 -16 32 32">
+        <circle r="16" fill="url(#banner-halo)"/>
+        <path d="M0-14Q1.4-1.4 11 0Q1.4 1.4 0 14Q-1.4 1.4-11 0Q-1.4-1.4 0-14Z" fill="#fff9fd"/>
+      </symbol>
+    </defs>
+    <g clip-path="url(#banner-title-edge)"><path class="banner-shine" d="M0 76H210V252H0Z" fill="url(#banner-foil)"/></g>
+    <use class="banner-twinkle" href="#banner-star-glint" x="408.5" y="43.5" width="27" height="27" style="--glint-delay:0.12s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="439.5" y="252.5" width="29" height="29" style="--glint-delay:0.65s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="806.5" y="38.5" width="19" height="19" style="--glint-delay:1.15s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="178.5" y="263.5" width="17" height="17" style="--glint-delay:0.01s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="741.5" y="249.5" width="15" height="15" style="--glint-delay:0.43s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="1322" y="101" width="20" height="20" style="--glint-delay:1.35s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="1300.5" y="264.5" width="15" height="15" style="--glint-delay:1.55s"/>
+  </svg>
+  </h1>
   <div class="lace"></div>
   <nav aria-label="博客导航">
     <a href="#home" aria-current="page"><i data-icon="house"></i>首页 <small>Home</small></a>
