@@ -53,8 +53,37 @@
   a[href], button:not(:disabled), summary, select, input[type="range"] { cursor: var(--carrot-cursor), pointer; }
 }
 </style>
+<style>
+.pixel-bunnies{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pixel-bunny{position:absolute;display:block;width:clamp(16px,calc((100vw - 1120px)/4),38px);height:auto;opacity:.83;pointer-events:none;filter:drop-shadow(0 2px 1px #78395f29);transform:translateY(0) rotate(var(--tilt));animation:bunny-bob 4.25s ease-in-out var(--delay) both}
+.pixel-bunny:nth-of-type(1){left:5px;top:19%;--tilt:-9deg;--delay:0s}
+.pixel-bunny:nth-of-type(2){right:5px;top:34%;--tilt:9deg;--delay:.23s}
+.pixel-bunny:nth-of-type(3){left:5px;top:64%;--tilt:7deg;--delay:.38s}
+.pixel-bunny:nth-of-type(4){right:5px;top:79%;--tilt:-8deg;--delay:.5s}
+@media (min-width:1240px){.pixel-bunny:nth-of-type(odd){left:clamp(12px,calc((100vw - 1200px)/4),68px)}.pixel-bunny:nth-of-type(even){right:clamp(12px,calc((100vw - 1200px)/4),68px)}}
+@media (max-width:860px){.pixel-bunnies{display:none}}
+@media (prefers-reduced-motion:reduce){.pixel-bunny{animation:none}}
+@keyframes bunny-bob{
+  0%{opacity:0;transform:translateY(14px) rotate(var(--tilt))}
+  24%{opacity:.87;transform:translateY(-9px) rotate(var(--tilt))}
+  47%{opacity:.83;transform:translateY(4px) rotate(var(--tilt))}
+  72%{opacity:.83;transform:translateY(-7px) rotate(var(--tilt))}
+  100%{opacity:.83;transform:translateY(0) rotate(var(--tilt))}
+}
+</style>
 </head>
 <body id="home">
+<div class="pixel-bunnies" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" focusable="false"><defs><symbol id="pixel-bunny-head" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#733f62" d="M3 0h3v1h1v5h2V1h1V0h3v1h1v6h1v2h1v5h-1v1h-2v1H3v-1H1v-1H0V9h1V7h1V1h1z"/>
+<path fill="#fff9f5" d="M3 1h3v6h4V1h3v7h1v2h1v4h-2v1H3v-1H1v-4h1V8h1z"/>
+<path fill="#f5aacc" d="M4 2h1v4H4zM11 2h1v4h-1zM2 12h2v1H2zM12 12h2v1h-2z"/>
+<path fill="#61354f" d="M4 9h1v2H4zM11 9h1v2h-1zM7 12h2v1H7zM6 13h1v1H6zM9 13h1v1H9z"/>
+<path fill="#e987b7" d="M7 11h2v1H7z"/></symbol></defs></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+</div>
 <div class="shell">
 <header>
   <div class="ribbon">
