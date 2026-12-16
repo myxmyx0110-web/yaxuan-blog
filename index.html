@@ -11,7 +11,33 @@
 <link rel="icon" href="heart.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="icons.js"></script>
-<script defer src="music.js"></script>
+<script>
+(() => {
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  audio.loop = true;
+  audio.volume = 0.45;
+  audio.src = '1216.mp3?v=0054009e88';
+  audio.addEventListener('loadedmetadata', () => {
+    const seek = document.querySelector('#seek');
+    if (seek && Number.isFinite(audio.duration)) seek.max = audio.duration;
+  });
+  window.BlogMusic = {
+    tracks: Object.freeze(['1216']),
+    async play(index = 0, offset = 0) {
+      if (index !== 0) throw new RangeError('Invalid track');
+      const time = Number.isFinite(offset) ? Math.max(0, offset) : 0;
+      audio.currentTime = Number.isFinite(audio.duration) && audio.duration > 0 ? time % audio.duration : time;
+      await audio.play();
+    },
+    pause() { audio.pause(); },
+    get time() { return audio.currentTime || 0; },
+    get duration() { return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 1; },
+    get playing() { return !audio.paused && !audio.ended; },
+    setVolume(value) { if (Number.isFinite(value)) audio.volume = Math.max(0, Math.min(1, value)); }
+  };
+})();
+</script>
 <script defer src="blog.js?v=58b4a3aed6"></script>
 <style>
 #journal .experience-group h3{margin:10px 0 0;padding:5px 8px;background:#fff1fa;color:#78395f;border-left:3px solid #d096b8;font-size:1rem}
@@ -140,14 +166,14 @@
     <div class="bar"><h2><i data-icon="note"></i>音乐盒 <small>Music Box</small></h2></div>
     <div class="inside music">
       <div class="stereo"><div class="disc" aria-hidden="true"><span></span></div>
-        <div class="display"><div class="led">♫ &nbsp;<span id="status">STANDBY</span></div><strong id="track">Pink Orbit</strong>
+        <div class="display"><div class="led">♫ &nbsp;<span id="status">STANDBY</span></div><strong id="track">1216</strong>
           <div class="levels" aria-hidden="true"></div></div>
       </div>
       <div class="seek"><input id="seek" type="range" min="0" max="50" step=".1" value="0" aria-label="播放进度"><span id="elapsed">0:00</span></div>
       <div class="controls">
-        <button id="prev" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
+        <button id="prev" aria-label="上一首" title="仅一首曲目" disabled><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
         <button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24"><path id="triangle" d="M6 3v18l15-9z"/></svg></button>
-        <button id="next" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24"><path d="M20 5h-3v14h3zM4 5v14l12-7z"/></svg></button>
+        <button id="next" aria-label="下一首" title="仅一首曲目" disabled><svg viewBox="0 0 24 24"><path d="M20 5h-3v14h3zM4 5v14l12-7z"/></svg></button>
       </div>
     </div>
   </section>
