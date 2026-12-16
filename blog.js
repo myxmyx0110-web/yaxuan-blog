@@ -66,16 +66,16 @@ const docs={
  copy:'临湾，2043 年。神经接入的第 317 天，林序迎来最后一个早班。如果角色记得你从未做过的事，谁在掌握这具身体？',
  note:'Demo 展示一个第一人称生活片段。完整设定稿还写了人机融合、阵营转变，以及玩家冷冻期间仍会演变的世界。',
  chapters:{1:'故事背景',6:'世界规则',9:'阵营划分',14:'玩法设计',17:'结局方向'}},
- red:{title:'RED VELVET 企划',head:'Seven Days of Summer',icon:'note',pages:25,art:'red.jpg',theme:'rose',
+ red:{title:"Surfin' Boy企划",head:'Seven Days of Summer',icon:'note',pages:25,art:'red.jpg',theme:'rose',
  copy:'粉丝领养一只代表成员的夏日宠物。听歌、留下评论、完成小游戏，都可以为它攒下成长资源。七天后，粉丝可以用一张成长卡留住这段共同的夏日记忆。',
  note:'个人概念提案，非官方合作项目。企划插图由 AI 辅助生成。',
  chapters:{2:'策划摘要',6:'用户洞察',10:'视觉方案',12:'夏日主视觉',15:'产品机制',18:'效果评估',24:'风险与预算'}},
  exp:{title:'游戏经历及体验',head:'从玩家的角度看游戏设计',icon:'star',pages:4,art:'exp.webp',theme:'lavender',
  copy:'在 SUPERSTAR SMTOWN 里，我会为了一首歌的世界排名反复挑战。在《燕云十六声》里，我更在意探索的自由度。这份笔记记录了不同游戏吸引我留下来的原因。',
  chapters:{1:'游玩体验',3:'时长与成就'}},
- summer:{title:'燃夏',head:'短篇小说 · 李燃与陈见夏',icon:'book',pages:0,art:'summer.webp',theme:'rose',
+ summer:{title:'燃夏',head:'短篇小说 · 李燃与陈见夏',icon:'book',pages:6,art:'summer-cover.jpg',theme:'rose',
  copy:'车灯扫过街边的积雪，手机震了一下。航班改签的消息把两个人从旧日回忆拉回眼前。十年前的那个冬天，他们还记得多少？',
- note:'文字作品节选'},
+ note:'完整 PDF · 6 页'},
  resume:{title:'毛雅瑄 · 个人简历',head:'教育背景',icon:'page',pages:1,theme:'rose',
  copy:'香港城市大学　中国语言文学硕士（2025.09 – 2026.10）<br>新疆大学　汉语言文学本科（2020.09 – 2024.06）'}
 };
@@ -97,8 +97,8 @@ function fill(key){
  const doc=docs[key];
  current=1;zoom=1;
  if(key==='summer'){
-  body.innerHTML='<article class="story"><img src="summer.webp" alt="冬夜里的街灯与两个人影"><h3>燃夏</h3><strong>短篇小说 · 节选</strong><p>“冷吗？”他含混地问，呼出的白气和烟雾纠缠着没过我的鼻尖，我也含糊的点头，忽然注意到他左耳垂一粒小小的痣。那曾被他用雪球砸中的位置，此刻正随着他喉结吞咽的动作微微发烫。</p><p class="ellipsis">……</p><p>手机在口袋里震动起来，航班改签信息就像剪刀剪断一切暧昧的温存，剪断了我们之间蛛丝般悬着的烟雾。李燃垂眸，在堆满雪的水泥台上按灭了烟蒂。滋啦一声，十年前被雪球攻击的少女尖叫与烟蒂飘起的白烟一起冻结。还能闻到他身上残存的淡淡苦橙香。</p><button class="btn pink" id="return">返回作品集</button></article>';
-  paint(key,doc.theme,doc.icon,doc.title+' · 节选');$('#return').onclick=closeDialog;return;
+  body.innerHTML='<article class="story"><h3>燃夏</h3><strong>18+ 成人内容提示</strong><p>本文含成人内容，仅适合年满 18 岁的读者。确认后可在新标签页打开完整 PDF。</p><div class="actions"><button class="btn" id="return" autofocus>返回作品集</button> <a class="btn pink" href="summer.pdf" target="_blank" rel="noopener noreferrer">我已满 18 岁，继续阅读</a></div></article>';
+  paint(key,doc.theme,doc.icon,doc.title+' · 阅读提示');$('#return').onclick=closeDialog;return;
  }
  let actions='<a class="btn" href="'+key+'.pdf" target="_blank" rel="noopener">打开 PDF</a>';
  if(key==='game')actions='<a class="btn pink" target="_blank" rel="noopener noreferrer" href="'+demo+'">试玩 Demo</a>'+actions;
