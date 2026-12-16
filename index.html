@@ -23,7 +23,7 @@
     if (seek && Number.isFinite(audio.duration)) seek.max = audio.duration;
   });
   window.BlogMusic = {
-    tracks: Object.freeze(['1216']),
+    tracks: Object.freeze(['Love Arcade']),
     async play(index = 0, offset = 0) {
       if (index !== 0) throw new RangeError('Invalid track');
       const time = Number.isFinite(offset) ? Math.max(0, offset) : 0;
@@ -73,12 +73,12 @@
 </style>
 </head>
 <body id="home">
-<div class="pixel-bunnies" aria-hidden="true">
-  <svg width="0" height="0" style="position:absolute" focusable="false"><defs><symbol id="pixel-bunny-head" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#733f62" d="M3 0h3v1h1v5h2V1h1V0h3v1h1v6h1v2h1v5h-1v1h-2v1H3v-1H1v-1H0V9h1V7h1V1h1z"/>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" focusable="false"><defs><symbol id="pixel-bunny-head" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#733f62" d="M3 0h3v1h1v5h2V1h1V0h3v1h1v6h1v2h1v5h-1v1h-2v1H3v-1H1v-1H0V9h1V7h1V1h1z"/>
 <path fill="#fff9f5" d="M3 1h3v6h4V1h3v7h1v2h1v4h-2v1H3v-1H1v-4h1V8h1z"/>
 <path fill="#f5aacc" d="M4 2h1v4H4zM11 2h1v4h-1zM2 12h2v1H2zM12 12h2v1h-2z"/>
 <path fill="#61354f" d="M4 9h1v2H4zM11 9h1v2h-1zM7 12h2v1H7zM6 13h1v1H6zM9 13h1v1H9z"/>
 <path fill="#e987b7" d="M7 11h2v1H7z"/></symbol></defs></svg>
+<div class="pixel-bunnies" aria-hidden="true">
   <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
   <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
   <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
@@ -195,7 +195,7 @@
     <div class="bar"><h2><i data-icon="note"></i>音乐盒 <small>Music Box</small></h2></div>
     <div class="inside music">
       <div class="stereo"><div class="disc" aria-hidden="true"><span></span></div>
-        <div class="display"><div class="led">♫ &nbsp;<span id="status">STANDBY</span></div><strong id="track">1216</strong>
+        <div class="display"><div class="led">♫ &nbsp;<span id="status">STANDBY</span></div><strong id="track">Love Arcade</strong>
           <div class="levels" aria-hidden="true"></div></div>
       </div>
       <div class="seek"><input id="seek" type="range" min="0" max="50" step=".1" value="0" aria-label="播放进度"><span id="elapsed">0:00</span></div>
