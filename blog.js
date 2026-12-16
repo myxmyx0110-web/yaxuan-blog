@@ -90,7 +90,7 @@ function paint(key,theme,icon,label){
  body.scrollTop=0;
 }
 function contact(){
- body.innerHTML='<div class="contactpanel"><h3>你好，我是毛雅瑄 ♡</h3><p>欢迎和我交流音乐企划、游戏内容与商务合作。</p><a class="btn pink" href="https://github.com/myxmyx0110-web" target="_blank" rel="noopener noreferrer">访问我的 GitHub · @myxmyx0110-web</a></div>';
+ body.innerHTML='<div class="contactpanel"><h3>你好，我是毛雅瑄 ♡</h3><p>如果你有工作机会、项目合作邀约，或想聊聊我的作品，欢迎联系我。</p><div class="row"><span>邮箱</span><a class="address" href="mailto:xmcjxhsmt@163.com">xmcjxhsmt@163.com</a></div><div class="row"><span>电话</span><a class="address" href="tel:+8614747941023">14747941023</a></div><a class="btn pink" href="https://github.com/myxmyx0110-web" target="_blank" rel="noopener noreferrer">访问我的 GitHub · @myxmyx0110-web</a></div>';
  paint('contact','rose compact','mail','联系我 · Contact');
 }
 function fill(key){
