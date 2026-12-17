@@ -68,6 +68,7 @@ const docs={
  chapters:{1:'故事背景',6:'世界规则',9:'阵营划分',14:'玩法设计',17:'结局方向'}},
  red:{title:"Surfin' Boy企划",head:'Seven Days of Summer',icon:'note',pages:25,art:'red.jpg',theme:'rose',
  copy:'粉丝领养一只代表成员的夏日宠物。听歌、留下评论、完成小游戏，都可以为它攒下成长资源。七天后，粉丝可以用一张成长卡留住这段共同的夏日记忆。',
+ build:'网页版原型已开放试玩：切换五只像素宠物与掌机，操控宠物走到坐垫旁坐下听歌。',
  note:'个人概念提案，非官方合作项目。企划插图由 AI 辅助生成。',
  chapters:{2:'策划摘要',6:'用户洞察',10:'视觉方案',12:'夏日主视觉',15:'产品机制',18:'效果评估',24:'风险与预算'}},
  exp:{title:'游戏经历及体验',head:'从玩家的角度看游戏设计',icon:'star',pages:4,art:'exp.webp',theme:'lavender',
@@ -102,10 +103,11 @@ function fill(key){
  }
  let actions='<a class="btn" href="'+key+'.pdf" target="_blank" rel="noopener">打开 PDF</a>';
  if(key==='game')actions='<a class="btn pink" target="_blank" rel="noopener noreferrer" href="'+demo+'">试玩 Demo</a>'+actions;
+ if(key==='red')actions='<a class="btn pink" href="https://surfin-boy-pocket.nutmegcarol32.chatgpt.site/" target="_blank" rel="noopener noreferrer">试玩掌机</a>'+actions;
  if(key==='resume')actions+='<a class="btn pink" href="resume.pdf" download="毛雅瑄个人简历.pdf">下载简历</a>';
  const toc=doc.chapters?'<div class="chapter">'+Object.entries(doc.chapters).map(([page,name])=>'<button data-jump="'+page+'">'+name+'</button>').join('')+'</div>':'';
  const art=doc.art?'<div class="art"><img src="'+doc.art+'" alt=""></div>':'';
- body.innerHTML='<div class="intro '+(doc.art?'':'noart')+'">'+art+'<div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p>'+(doc.note?'<small>'+doc.note+'</small>':'')+toc+'<div class="actions">'+actions+'</div></div></div>';
+ body.innerHTML='<div class="intro '+(doc.art?'':'noart')+'">'+art+'<div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p>'+(doc.build?'<p><strong>'+doc.build+'</strong></p>':'')+(doc.note?'<small>'+doc.note+'</small>':'')+toc+'<div class="actions">'+actions+'</div></div></div>';
  paint(key,doc.theme,doc.icon,doc.title);
  const paging=doc.pages>1;
  const options=Array.from({length:doc.pages},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' / '+doc.pages+'</option>').join('');
