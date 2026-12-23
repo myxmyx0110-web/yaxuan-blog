@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffdaec">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Yaxuan Mao’s portfolio ♡ Yaxuan's Blog</title>
+<meta name="description" content="Yaxuan Mao’s résumé and portfolio: narrative game design, interactive music concepts, game notes and fiction.">
+<link rel="icon" href="heart.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script>
+(() => {
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  audio.loop = true;
+  audio.volume = 0.45;
+  audio.src = '1216.mp3?v=0054009e88';
+  audio.addEventListener('loadedmetadata', () => {
+    const seek = document.querySelector('#seek');
+    if (seek && Number.isFinite(audio.duration)) seek.max = audio.duration;
+  });
+  window.BlogMusic = {
+    tracks: Object.freeze(['Love Arcade']),
+    async play(index = 0, offset = 0) {
+      if (index !== 0) throw new RangeError('Invalid track');
+      const time = Number.isFinite(offset) ? Math.max(0, offset) : 0;
+      audio.currentTime = Number.isFinite(audio.duration) && audio.duration > 0 ? time % audio.duration : time;
+      await audio.play();
+    },
+    pause() { audio.pause(); },
+    get time() { return audio.currentTime || 0; },
+    get duration() { return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 1; },
+    get playing() { return !audio.paused && !audio.ended; },
+    setVolume(value) { if (Number.isFinite(value)) audio.volume = Math.max(0, Math.min(1, value)); }
+  };
+})();
+</script>
+<script defer src="blog-en.js?v=1"></script>
+<style>
+#journal .experience-group h3{margin:10px 0 0;padding:5px 8px;background:#fff1fa;color:#78395f;border-left:3px solid #d096b8;font-size:1rem}
+#journal .experience-group+.experience-group{margin-top:12px}
+#journal .experience-title{min-width:0;overflow-wrap:anywhere}
+#journal .experience-title small{display:block;font-weight:400;font-size:.84rem;color:#745874}
+#journal .diary details p strong{font-weight:700;color:#632f50}
+@media(max-width:560px){#journal summary time{white-space:normal}}
+</style>
+<style>
+@media (hover:hover) and (pointer:fine) {
+  html { --carrot-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M1%201h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M1%202h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M2%202h1v1h-1z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M3%202h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M2%203h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M3%203h1v1h-1z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M4%203h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M2%204h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M3%204h2v1h-2z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M5%204h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M3%205h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M4%205h2v1h-2z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M6%205h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M3%206h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M4%206h2v1h-2z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M6%206h1v1h-1z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M7%206h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M11%206h2v1h-2z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M4%207h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M5%207h2v1h-2z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M7%207h1v1h-1z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M8%207h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M11%207h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M12%207h1v1h-1z%22%20fill%3D%22%2371bf59%22%2F%3E%3Cpath%20d%3D%22M13%207h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M5%208h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M6%208h1v1h-1z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M7%208h2v1h-2z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M9%208h2v1h-2z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M11%208h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M12%208h1v1h-1z%22%20fill%3D%22%2371bf59%22%2F%3E%3Cpath%20d%3D%22M13%208h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M6%209h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M7%209h1v1h-1z%22%20fill%3D%22%23ffab43%22%2F%3E%3Cpath%20d%3D%22M8%209h3v1h-3z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M11%209h3v1h-3z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M6%2010h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M7%2010h3v1h-3z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M10%2010h2v1h-2z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M12%2010h2v1h-2z%22%20fill%3D%22%2371bf59%22%2F%3E%3Cpath%20d%3D%22M14%2010h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M7%2011h1v1h-1z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M8%2011h2v1h-2z%22%20fill%3D%22%23ed732e%22%2F%3E%3Cpath%20d%3D%22M10%2011h5v1h-5z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M8%2012h3v1h-3z%22%20fill%3D%22%23702e2b%22%2F%3E%3Cpath%20d%3D%22M12%2012h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M13%2012h1v1h-1z%22%20fill%3D%22%2371bf59%22%2F%3E%3Cpath%20d%3D%22M14%2012h1v1h-1z%22%20fill%3D%22%23286b46%22%2F%3E%3Cpath%20d%3D%22M13%2013h2v1h-2z%22%20fill%3D%22%23286b46%22%2F%3E%3C%2Fsvg%3E") 3 3; cursor: var(--carrot-cursor), auto; }
+  a[href], button:not(:disabled), summary, select, input[type="range"] { cursor: var(--carrot-cursor), pointer; }
+}
+</style>
+<style>
+.pixel-bunnies{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pixel-bunny{position:absolute;display:block;width:clamp(16px,calc((100vw - 1120px)/4),38px);height:auto;opacity:.83;pointer-events:none;filter:drop-shadow(0 2px 1px #78395f29);transform:translateY(0) rotate(var(--tilt));animation:bunny-bob 4.25s ease-in-out var(--delay) both}
+.pixel-bunny:nth-of-type(1){left:5px;top:19%;--tilt:-9deg;--delay:0s}
+.pixel-bunny:nth-of-type(2){right:5px;top:34%;--tilt:9deg;--delay:.23s}
+.pixel-bunny:nth-of-type(3){left:5px;top:64%;--tilt:7deg;--delay:.38s}
+.pixel-bunny:nth-of-type(4){right:5px;top:79%;--tilt:-8deg;--delay:.5s}
+@media (min-width:1240px){.pixel-bunny:nth-of-type(odd){left:clamp(12px,calc((100vw - 1200px)/4),68px)}.pixel-bunny:nth-of-type(even){right:clamp(12px,calc((100vw - 1200px)/4),68px)}}
+@media (max-width:860px){.pixel-bunnies{display:none}}
+@media (prefers-reduced-motion:reduce){.pixel-bunny{animation:none}}
+@keyframes bunny-bob{
+  0%{opacity:0;transform:translateY(14px) rotate(var(--tilt))}
+  24%{opacity:.87;transform:translateY(-9px) rotate(var(--tilt))}
+  47%{opacity:.83;transform:translateY(4px) rotate(var(--tilt))}
+  72%{opacity:.83;transform:translateY(-7px) rotate(var(--tilt))}
+  100%{opacity:.83;transform:translateY(0) rotate(var(--tilt))}
+}
+</style>
+<style>
+/* The overlay shares the banner image's crop at each breakpoint. */
+h1 .banner-glints{position:absolute;inset:0 0 0;width:100%;height:120%;top:50%;transform:translateY(-50%);pointer-events:none;mix-blend-mode:screen}
+.banner-shine{opacity:0;animation:banner-sweep 4.8s ease-in-out both}
+.banner-twinkle{opacity:0;transform-box:fill-box;transform-origin:center;animation:banner-glint 3.2s ease-in-out var(--glint-delay) both}
+@keyframes banner-sweep{
+  0%,10%{opacity:0;transform:translateX(-130px)}
+  23%{opacity:.64}
+  56%{opacity:.62}
+  71%,100%{opacity:0;transform:translateX(1050px)}
+}
+@keyframes banner-glint{
+  0%,12%,69%,100%{opacity:0;transform:scale(.4) rotate(-12deg)}
+  37%{opacity:.94;transform:scale(1) rotate(5deg)}
+}
+@media(max-width:700px){h1 .banner-glints{height:106%}}
+@media(prefers-reduced-motion:reduce){h1 .banner-glints{display:none}}
+</style>
+<link rel="stylesheet" href="language.css?v=1">
+<script defer src="language.js?v=1"></script>
+<style>@media (min-width:701px){h1 img,h1 .banner-glints{height:112%;top:52%}}</style>
+</head>
+<body id="home">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" focusable="false"><defs><symbol id="pixel-bunny-head" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#733f62" d="M3 0h3v1h1v5h2V1h1V0h3v1h1v6h1v2h1v5h-1v1h-2v1H3v-1H1v-1H0V9h1V7h1V1h1z"/>
+<path fill="#fff9f5" d="M3 1h3v6h4V1h3v7h1v2h1v4h-2v1H3v-1H1v-4h1V8h1z"/>
+<path fill="#f5aacc" d="M4 2h1v4H4zM11 2h1v4h-1zM2 12h2v1H2zM12 12h2v1h-2z"/>
+<path fill="#61354f" d="M4 9h1v2H4zM11 9h1v2h-1zM7 12h2v1H7zM6 13h1v1H6zM9 13h1v1H9z"/>
+<path fill="#e987b7" d="M7 11h2v1H7z"/></symbol></defs></svg>
+<div class="pixel-bunnies" aria-hidden="true">
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+  <svg class="pixel-bunny" width="32" height="32" viewBox="0 0 16 16" focusable="false"><use href="#pixel-bunny-head"/></svg>
+</div>
+<div class="shell">
+<header>
+  <div class="ribbon">
+    <span><i data-icon="heart"></i> Welcome to my little space <b>♡</b></span>
+    <div class="ribbon-right" id="ribbon-tools"><div class="lang-switch" role="group" aria-label="Website language"><a href="./" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中文</a><span lang="en" aria-current="true">EN</span></div><time id="clock"></time></div>
+  </div>
+  <h1><img src="hero-rose-ears.webp" fetchpriority="high" width="2172" height="724" alt="Yaxuan’s Blog · Portfolio">
+  <svg class="banner-glints" viewBox="0 -27 1380 370" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="banner-title-edge"><path d="M64 193Q70 179 110 167Q93 149 117 118L148 104Q182 89 198 115L190 139Q215 122 244 130L522 119Q540 120 551 106Q540 96 552 88Q567 78 583 88Q599 101 586 125L614 121Q644 85 696 83Q736 80 750 103Q767 86 787 98Q802 111 794 129Q815 115 846 131Q866 118 898 124Q926 130 912 163L892 207Q871 247 837 250Q804 253 793 233Q790 227 795 215L755 210Q650 237 598 213Q581 227 532 215L226 231Q193 231 180 214Q157 252 105 251Q64 253 58 227Q53 210 64 193Z"/></clipPath>
+      <linearGradient id="banner-foil" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="37%" stop-color="#ffd6ee" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#fff4fc" stop-opacity=".92"/>
+        <stop offset="54%" stop-color="#fff" stop-opacity=".86"/>
+        <stop offset="72%" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="banner-halo">
+        <stop stop-color="#fff" stop-opacity=".85"/>
+        <stop offset="55%" stop-color="#ffe2f4" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#ffc8e2" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="banner-star-glint" viewBox="-16 -16 32 32">
+        <circle r="16" fill="url(#banner-halo)"/>
+        <path d="M0-14Q1.4-1.4 11 0Q1.4 1.4 0 14Q-1.4 1.4-11 0Q-1.4-1.4 0-14Z" fill="#fff9fd"/>
+      </symbol>
+    </defs>
+    <g clip-path="url(#banner-title-edge)"><path class="banner-shine" d="M0 76H210V252H0Z" fill="url(#banner-foil)"/></g>
+    <use class="banner-twinkle" href="#banner-star-glint" x="408.5" y="43.5" width="27" height="27" style="--glint-delay:0.12s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="439.5" y="252.5" width="29" height="29" style="--glint-delay:0.65s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="806.5" y="38.5" width="19" height="19" style="--glint-delay:1.15s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="178.5" y="263.5" width="17" height="17" style="--glint-delay:0.01s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="741.5" y="249.5" width="15" height="15" style="--glint-delay:0.43s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="1322" y="101" width="20" height="20" style="--glint-delay:1.35s"/>
+    <use class="banner-twinkle" href="#banner-star-glint" x="1300.5" y="264.5" width="15" height="15" style="--glint-delay:1.55s"/>
+  </svg>
+  </h1>
+  <div class="lace"></div>
+  <nav aria-label="Site navigation">
+    <a href="#home" aria-current="page"><i data-icon="house"></i>Home</a>
+    <a href="#resume"><i data-icon="page"></i>Résumé</a>
+    <a href="#works"><i data-icon="folder"></i>Works</a>
+    <a href="#journal"><i data-icon="book"></i>Experience</a>
+    <a href="#contact"><i data-icon="mail"></i>Contact</a>
+  </nav>
+</header>
+<main>
+<div class="rail left">
+  <section class="window rose" id="profile">
+    <div class="bar"><h2><i data-icon="heart"></i>Profile</h2></div>
+    <div class="inside about">
+      <a class="polaroid" href="#photo" aria-label="View Yaxuan Mao’s photo"><img src="yaxuan.jpg" alt="Yaxuan Mao under a blue sky" width="1279" height="1703"><i data-icon="bow"></i></a>
+      <div class="bio"><h3>Yaxuan Mao</h3>
+      <p>City University of Hong Kong<br>MA in Chinese Language and Literature</p>
+      <a href="#resume" class="btn pink"><i data-icon="page"></i>View résumé</a></div>
+    </div>
+  </section>
+  <section class="window lavender" id="skills">
+    <div class="bar"><h2><i data-icon="star"></i>Skills</h2></div>
+    <div class="inside skillbox">
+     <p><strong>Professional skills</strong><br>Promotion, marketing, planning, coordination, execution</p>
+     <p><strong>Creative tools</strong><br>Photoshop、Jianying、Canva、ChatGPT</p>
+     <p><strong>Languages</strong><br>IELTS 6.5<br>Korean: preparing for TOPIK I, Level 2</p>
+    </div>
+  </section>
+</div>
+
+<div class="rail center">
+  <section class="window blue" id="works">
+    <div class="bar"><h2><i data-icon="folder"></i>My Works</h2></div>
+    <div class="inside projects">
+      <article>
+        <a class="open" href="#game"><figure><img width="1080" height="608" src="game.webp" alt="A blue harbor and a character with a neural interface, concept art"></figure>
+        <h3>Second Will: Signal Ashore</h3></a>
+        <div class="meta"><span><i data-icon="gamepad"></i>Game worldbuilding</span><a class="mini" target="_blank" rel="noopener noreferrer" href="https://linwan-aftersound.nutmegcarol32.chatgpt.site">Play demo</a></div>
+      </article>
+      <article>
+        <a class="open" href="#red"><figure><img width="1536" height="1024" src="red.jpg" alt="Five pixel pets on a summer beach, Red Velvet-inspired concept art"></figure>
+        <h3>Surfin’ Boy Concept</h3></a>
+        <div class="meta"><span><i data-icon="note"></i>Interactive music marketing</span><a class="mini" target="_blank" rel="noopener noreferrer" href="https://surfin-boy-pocket.nutmegcarol32.chatgpt.site/">Play demo</a></div>
+      </article>
+      <article>
+        <a class="open" href="#exp"><figure><img width="1080" height="608" src="exp.webp" alt="A translucent lavender handheld, concept art"></figure>
+        <h3>Games I Play</h3></a>
+        <div class="meta"><span><i data-icon="star"></i>Game notes</span><a class="mini" href="#exp">Read notes</a></div>
+      </article>
+      <article>
+        <a class="open" href="#summer"><figure><img width="1320" height="1302" src="summer-cover.jpg" alt="Two figures facing each other at night, cover art for Burning Summer"></figure>
+        <h3>Burning Summer</h3></a>
+        <div class="meta"><span><i data-icon="book"></i>Short fiction · 18+</span><a class="mini" href="#summer">Read the story</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="window rose" id="journal">
+    <div class="bar"><h2><i data-icon="book"></i>Experience</h2></div>
+    <div class="inside diary">
+      <section class="experience-group" aria-labelledby="internship-experience">
+        <h3 id="internship-experience">Internships</h3>
+        <details open>
+          <summary><span class="experience-title"><b>NetEase Cloud Music</b><small>Original Music Department · Artist Outreach</small></span><time>2026.04 – 2026.10</time></summary>
+          <p><strong>Artist discovery and outreach:</strong> Screened demos and curated a library of over 100 promising tracks. Sourced more than 30 independent artists, songwriters and producers for potential partnerships.</p>
+          <p><strong>Early-stage music planning:</strong> Helped brainstorm two music projects and developed three proposals tailored to artist profiles and market trends. Organized over 20 artist and rights records.</p>
+          <p><strong>In-app engagement:</strong> Turned ideas for audience participation into proposals and made supporting materials with AI and Premiere Pro, including short videos for pre-release promotion.</p>
+          <p><strong>Release coordination:</strong> Supported single releases for over 50 artists, working with rights holders and producers on catalog intake, content review and in-app scheduling.</p>
+          <p><strong>Track analysis:</strong> Reviewed charts and social trends and analyzed six or more successful singles across plays, saves and shares. Summarized the patterns to inform future releases and campaigns.</p>
+        </details>
+        <details>
+          <summary><span class="experience-title"><b>Inner Mongolia Library</b><small>Planning Department · Brand Communications</small></span><time>2024.11 – 2025.06</time></summary>
+          <p><strong>Brand communications:</strong> Planned social content for the library mascot across WeChat, WeChat Channels and Douyin. Developed over 20 original topics; one article reached over 5,000 reads and was republished by The Beijing News.</p>
+          <p><strong>IP and video:</strong> Conceived a brand character and wrote and produced an animated promo about unsolved mysteries. The video earned over 15,000 impressions across platforms.</p>
+          <p><strong>Editorial programming:</strong> Launched a recurring Daily Reading column for book lovers. Engagement rose 25% from the previous period and reposts rose 10%.</p>
+          <p><strong>Event coordination:</strong> Coordinated over 30 themed events, wrote event plans and worked directly with vendors on materials and on-site displays.</p>
+        </details>
+      </section>
+      <section class="experience-group" aria-labelledby="project-experience">
+        <h3 id="project-experience">Projects</h3>
+        <details>
+          <summary><span class="experience-title"><b>Strawberry Music Festival and Mayday concerts</b><small>Artist coordination and live-event operations</small></span><time>Event volunteer</time></summary>
+          <p><strong>Artist coordination:</strong> Supported six events including Strawberry Music Festival and Mayday concerts. Assigned duties across a 20-person team, helped manage artist schedules and ran through sound checks, rehearsals and show cues.</p>
+          <p><strong>On-site operations:</strong> Assigned staff to venue zones and handled handovers and last-minute issues during live events.</p>
+        </details>
+        <details>
+          <summary><span class="experience-title"><b>NetEase Xingxia · Creator Program</b><small>Game insights and content promotion</small></span><time>2026.11 – 2027.03</time></summary>
+          <p><strong>Audience research and content planning:</strong> Analyzed story settings, characters and interactive hooks in AI-driven text games, including Di Tai Chun, to identify audiences and plan promotional angles.</p>
+          <p><strong>Short-form video:</strong> Developed ideas, wrote scripts, gathered assets and made five promotional videos per week. Tracked views, likes and comments to refine topics and scripts.</p>
+        </details>
+        <details>
+          <summary><span class="experience-title"><b>Xinjiang University Student Clubs Committee</b><small>Campus project · Projects Lead</small></span><time>2020.09 – 2023.09</time></summary>
+          <p><strong>Campus events:</strong> Planned more than 20 campus events, including a Silk Road hanfu festival and the Xingmang Music Festival. Wrote plans, reviewed acts and coordinated rehearsals and live operations.</p>
+          <p><strong>Team coordination:</strong> Coordinated university and external partners, supporting promotional materials and event delivery.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div class="rail right">
+  <section class="window rose" id="player">
+    <div class="bar"><h2><i data-icon="note"></i>Music Box</h2></div>
+    <div class="inside music">
+      <div class="stereo"><div class="disc" aria-hidden="true"><span></span></div>
+        <div class="display"><div class="led">♫ &nbsp;<span id="status">STANDBY</span></div><strong id="track">Love Arcade</strong>
+          <div class="levels" aria-hidden="true"></div></div>
+      </div>
+      <div class="seek"><input id="seek" type="range" min="0" max="50" step=".1" value="0" aria-label="Playback position"><span id="elapsed">0:00</span></div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous track" title="Only one track" disabled><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
+        <button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 24 24"><path id="triangle" d="M6 3v18l15-9z"/></svg></button>
+        <button id="next" aria-label="Next track" title="Only one track" disabled><svg viewBox="0 0 24 24"><path d="M20 5h-3v14h3zM4 5v14l12-7z"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="window blue" id="calendar">
+    <div class="bar"><h2><i data-icon="calendar"></i>Calendar</h2></div>
+    <div class="inside dates">
+      <div class="month"><button id="lastmonth" aria-label="Previous month">‹</button><button id="today" title="Back to the current month">Current month</button><button id="nextmonth" aria-label="Next month">›</button></div>
+      <div class="week"></div>
+    </div>
+  </section>
+  <section class="window mint" id="mailbox">
+    <div class="bar"><h2><i data-icon="mail"></i>Contact</h2></div>
+    <div class="inside linkbox">
+      <a class="address" href="https://github.com/myxmyx0110-web" target="_blank" rel="noopener noreferrer">@myxmyx0110-web</a>
+      <div>Email:<a class="address" href="mailto:xmcjxhsmt@163.com">xmcjxhsmt@163.com</a><br>Phone:<a class="address" href="tel:+8614747941023">14747941023</a></div>
+      <a class="btn" href="#contact">My GitHub</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer><span>© Yaxuan Mao &nbsp;·&nbsp; Yaxuan's Blog</span><a href="#home"><i data-icon="heart"></i> Back to top</a></footer>
+</div>
+<dialog id="viewer" class="window rose" aria-labelledby="modalTitle">
+  <div class="bar"><h2 id="modalTitle" tabindex="-1"></h2><button id="close" aria-label="Close window" title="关闭">×</button></div>
+  <div class="body" id="modalBody"></div>
+</dialog>
+</body></html>

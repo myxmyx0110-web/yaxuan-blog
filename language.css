@@ -1,0 +1,19 @@
+.ribbon{height:auto;min-height:37px;padding-block:3px}
+.ribbon > span{min-width:0}
+.ribbon-right{margin-left:auto;display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.ribbon time{font-size:.8rem;white-space:nowrap}
+.lang-switch{display:flex;align-items:stretch;white-space:nowrap;border:1px solid #b37ca0;border-radius:4px;box-shadow:0 1px #fff,inset 0 1px #fff;background:linear-gradient(#fff5fc,#f5dbeb);font:700 .83rem/1 system-ui,sans-serif;letter-spacing:0;text-shadow:none;color:#64364f;overflow:hidden}
+.ribbon .lang-switch > *{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:41px;min-height:30px;padding:0 .4rem;color:#693855}
+.lang-switch > *+*{border-left:1px solid #c796b3}
+.lang-switch [aria-current]{background:#efd3e7;color:#5d304d}
+.lang-switch a{text-decoration:underline;text-underline-offset:.19em}
+.lang-switch a:hover{background:#fff1fa}
+.lang-switch a:focus-visible{outline:2px solid #633253;outline-offset:-3px}
+@media(max-width:500px){
+ .ribbon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:3px 8px 4px}
+ .ribbon-right{display:contents}
+ .ribbon > span{grid-column:1;grid-row:1;align-self:center;line-height:1.22}
+ .lang-switch{grid-column:2;grid-row:1;justify-self:end}
+ .ribbon .lang-switch > *{min-width:44px;min-height:35px}
+ .ribbon time{grid-column:1/-1;grid-row:2;justify-self:end;font-size:.72rem;line-height:1.15}
+}
