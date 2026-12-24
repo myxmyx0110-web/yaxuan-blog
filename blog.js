@@ -99,7 +99,7 @@ function fill(key){
  const doc=docs[key];
  current=1;zoom=1;
  if(key==='life-map'){
-  body.innerHTML='<div class="intro"><div class="art"><img src="'+doc.art+'" alt=""></div><div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p><p><strong>'+doc.build+'</strong></p><small>'+doc.note+'</small><div class="actions"><a class="btn pink" href="life-map/" target="_blank" rel="noopener noreferrer">试玩 Demo</a></div></div></div>';
+  body.innerHTML='<div class="intro"><div class="art"><img src="'+doc.art+'" alt=""></div><div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p><p><strong>'+doc.build+'</strong></p><small>'+doc.note+'</small><div class="actions"><a class="btn pink" href="life-map/" target="_blank" rel="noopener noreferrer">试玩 Demo</a><a class="btn" href="life-map/plan.pdf" target="_blank" rel="noopener noreferrer">查看企划 PPT（PDF）</a></div></div></div>';
   paint(key,doc.theme,doc.icon,doc.title);return;
  }
  if(key==='summer'){
