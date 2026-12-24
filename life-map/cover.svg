@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 608" role="img" aria-labelledby="title">
+<title id="title">Life Map Exploration: a pixel-art map and signal tower</title>
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#323a5c" stroke-width="2"/></pattern>
+ <pattern id="scan" width="4" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h4v2H0z" fill="#000" opacity=".12"/></pattern>
+</defs>
+<path fill="#191c2e" d="M0 0h1080v608H0z"/>
+<path fill="#282d46" d="M32 0h1016v16h32v576h-32v16H32v-16H0V16h32z"/>
+<path fill="#131729" stroke="#9ba9eb" stroke-width="4" d="M44 42h471v524H44z"/>
+<path fill="#202841" stroke="#566490" stroke-width="4" d="M545 42h491v524H545z"/>
+<path fill="url(#grid)" d="M548 45h485v518H548z"/>
+<g fill="#313b5c"><path d="M570 80h128v32h32v64H602v-32h-32zM901 209h112v99h-48v32H853v-67h48zM575 372h123v69h-32v32h-91zM810 370h171v30h32v110H841v-44h-31z"/></g>
+<path d="M620 468h104V339h91V228h86V146M815 339h103v83" fill="none" stroke="#c0d58c" stroke-width="8" stroke-dasharray="10 9"/>
+<path fill="#e99ba8" d="M614 451h14v7h7v14h-7v8h-5v8h-5v-8h-5v-8h-7v-14h8z"/>
+<path fill="#191c2e" d="M617 460h8v8h-8z"/><path fill="#adbbff" d="M891 134h20v20h-20zM805 218h20v20h-20zM908 412h20v20h-20z"/>
+<path d="M901 125v-44m-14 44h28m-25-35-10-9m32 9 10-9" fill="none" stroke="#e99ba8" stroke-width="4"/>
+<g font-family="monospace" font-weight="700">
+ <text x="78" y="117" font-size="24" letter-spacing="4" fill="#c0d58c">▸ SIGNAL WEAK</text>
+ <text x="73" y="231" font-size="94" fill="#f0ebe0">LIFE</text>
+ <text x="73" y="327" font-size="94" fill="#c3cfff">MAP</text>
+ <text x="78" y="383" font-size="31" letter-spacing="3" fill="#f0ebe0">EXPLORATION</text>
+ <path fill="#e99ba8" d="M78 460h114v4H78z"/><text x="78" y="515" font-size="21" letter-spacing="3" fill="#e99ba8">STILL PLAYING</text>
+ <text x="575" y="530" font-size="15" letter-spacing="2" fill="#bdc8f8">DESTINATION: UNKNOWN</text>
+</g>
+<path fill="url(#scan)" d="M44 42h992v524H44z"/>
+</svg>

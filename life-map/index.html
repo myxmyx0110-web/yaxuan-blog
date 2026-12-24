@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>人生地图探索 ONLINE — 青年原创音乐企划</title>
+<link rel="stylesheet" href="css/console.css">
+</head>
+<body>
+
+<div id="page">
+
+  <div id="brandTop">
+    <span class="bt-cn">人生地图探索</span>
+    <span class="bt-en">LIFE MAP EXPLORATION · ONLINE</span>
+  </div>
+
+  <div id="stageWrap">
+    <div id="stage">
+
+      <!-- ============ 掌机外壳 ============ -->
+      <div id="console">
+        <div class="shell-top">
+          <span class="brand-dot"></span>
+          <span class="brand-name">LIFE MAP</span>
+          <span class="brand-sub">PIXEL MUSIC HANDHELD</span>
+        </div>
+
+        <!-- 屏幕总成 -->
+        <div id="bezel">
+          <div id="screenBox">
+            <canvas id="screen" width="320" height="288"></canvas>
+            <div id="glare"></div>
+
+            <!-- 文本输入浮层 -->
+            <div id="textInputBox">
+              <div class="ti-panel">
+                <div class="ti-title">写下你自己的故事</div>
+                <input id="textInput" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+                <div class="ti-btns">
+                  <button id="textInputOk">确定</button>
+                  <button id="textInputCancel">取消</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧功能键（BGM / MAP / ITEM / SAVE / STATUS） -->
+          <div id="sideKeys">
+            <div class="sk" data-btn="m1"><i class="ic ic-bgm"></i><span>BGM</span></div>
+            <div class="sk" data-btn="m2"><i class="ic ic-map"></i><span>MAP</span></div>
+            <div class="sk" data-btn="m3"><i class="ic ic-item"></i><span>ITEM</span></div>
+            <div class="sk" data-btn="m4"><i class="ic ic-save"></i><span>SAVE</span></div>
+            <div class="sk" data-btn="m5"><i class="ic ic-status"></i><span>STATUS</span></div>
+          </div>
+        </div>
+
+        <!-- 控制区 -->
+        <div id="controls">
+          <div id="dpadWrap">
+            <div id="dpad">
+              <div class="dp dp-up"></div>
+              <div class="dp dp-down"></div>
+              <div class="dp dp-left"></div>
+              <div class="dp dp-right"></div>
+              <div class="dp dp-mid"></div>
+            </div>
+          </div>
+
+          <div id="abWrap">
+            <div class="rbtn b-b" data-btn="b"><span>B</span></div>
+            <div class="rbtn b-a" data-btn="a"><span>A</span></div>
+          </div>
+        </div>
+
+        <div id="startRow">
+          <div class="pill" data-btn="select"><span>SELECT</span></div>
+          <div class="pill" data-btn="start"><span>START</span></div>
+        </div>
+
+        <div id="speaker">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="hints">
+    <div class="hrow"><b>方向</b> ← ↓ ↑ →  /  D F J K　<b>A</b> Z 或 空格　<b>B</b> X 或 ESC　<b>START</b> Enter　<b>SELECT</b> Shift</div>
+    <div class="hrow"><b>侧边功能键</b> 1 BGM · 2 MAP · 3 ITEM · 4 SAVE · 5 STATUS　—　也可以直接用鼠标点击机身按键</div>
+    <div class="hrow dim">这一关，没有攻略。没有标准路线，也没有唯一答案。 © YOUTH ORIGINAL MUSIC PROJECT</div>
+    <div class="hrow dim">个人概念原型。音乐人名称为设定中的拟邀名单，角色对白为游戏虚构，不代表本人发言、参与或授权。<br><a style="color:inherit" href="../#works">返回作品集</a></div>
+  </div>
+
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/map.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
