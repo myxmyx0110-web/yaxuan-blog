@@ -62,6 +62,7 @@ seek.oninput=()=>{drag=true;tick()};seek.onchange=()=>{drag=false;play(+seek.val
 sync();tick();setInterval(()=>{if(!document.hidden&&music.playing)tick()},200);
 const demo='https://linwan-aftersound.nutmegcarol32.chatgpt.site';
 const docs={
+ fmr:{"title":"Feel My Rhythm","head":"Music fragments: a mobile H5 prototype","icon":"note","theme":"rose","art":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/room.png","copy":"Explore the garden inside the picture frame. Complete five minigames to unlock five music-box clips.","note":"Unofficial fan prototype. The PDF is the original campaign proposal, in Chinese.","play":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site","pdf":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/music-fragment-plan.pdf"},
  'life-map':{title:'Life Map Exploration Online',head:'The Map Exploration Desk: original music concept',icon:'note',art:'life-map/cover.svg',theme:'lavender',copy:'What if being lost was a level without a walkthrough? The proposal imagines young musicians recording moments of uncertainty in their own styles, rather than prescribing a path.',build:'Playable prototype: explore different life routes, play four-lane rhythm stages and save your own Signal Card.',note:'Personal concept, not a released campaign or artist collaboration. The demo interface is in Chinese.'},
  game:{title:'Second Will: Signal Ashore',head:'Worldbuilding and narrative design',icon:'gamepad',pages:19,art:'game.webp',theme:'blue',
  copy:'Linwan, 2043. On day 317 after receiving a neural interface, Lin Xu starts her last early shift. If she remembers things you never did, who is in control of her body?',
@@ -98,6 +99,10 @@ function contact(){
 function fill(key){
  const doc=docs[key];
  current=1;zoom=1;
+ if(key==='fmr'){
+  body.innerHTML='<div class="intro"><div class="art"><img src="'+doc.art+'" alt=""></div><div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p><small>'+doc.note+'</small><div class="actions"><a class="btn pink" href="'+doc.play+'" target="_blank" rel="noopener noreferrer">Play Demo</a><a class="btn" href="'+doc.pdf+'" target="_blank" rel="noopener noreferrer">View proposal (PDF, Chinese)</a></div></div></div>';
+  paint(key,doc.theme,doc.icon,doc.title);return;
+ }
  if(key==='life-map'){
   body.innerHTML='<div class="intro"><div class="art"><img src="'+doc.art+'" alt=""></div><div><strong>'+doc.head+'</strong><p>'+doc.copy+'</p><p><strong>'+doc.build+'</strong></p><small>'+doc.note+'</small><div class="actions"><a class="btn pink" href="life-map/" target="_blank" rel="noopener noreferrer">Play Demo</a><a class="btn" href="life-map/plan.pdf" target="_blank" rel="noopener noreferrer">View proposal slides (PDF, Chinese)</a></div></div></div>';
   paint(key,doc.theme,doc.icon,doc.title);return;
