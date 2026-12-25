@@ -1,0 +1,5 @@
+.music-projects{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:inherit}
+.music-projects>article{min-width:0}
+.music-projects .fmr-links{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.music-projects .fmr-entry img{object-position:center 56%}
+@media(max-width:660px){.music-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
