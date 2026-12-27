@@ -62,7 +62,7 @@ seek.oninput=()=>{drag=true;tick()};seek.onchange=()=>{drag=false;play(+seek.val
 sync();tick();setInterval(()=>{if(!document.hidden&&music.playing)tick()},200);
 const demo='https://linwan-aftersound.nutmegcarol32.chatgpt.site';
 const docs={
- fmr:{"title":"Feel My Rhythm","head":"音乐碎片 · 手机 H5 原型","icon":"note","theme":"rose","art":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/room.png","copy":"进入画框里的花园，完成五个小游戏，解锁五段八音盒音频。","note":"非官方同人原型。PDF 为原始音乐宣发策划案。","play":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site","pdf":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/music-fragment-plan.pdf"},
+ fmr:{"title":"Feel My Rhythm","head":"音乐碎片 · 手机 H5 原型","icon":"note","theme":"rose","art":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/room.png","copy":"进入画框里的花园，完成五个小游戏，解锁五段八音盒音频。","note":"非官方同人原型。PDF 为原始音乐宣发策划案。","play":"https://fmr-garden-overture.nutmegcarol32.chatgpt.site","pdf":"https://fmr-picture-preview.nutmegcarol32.chatgpt.site/music-fragment-plan.pdf"},
  'life-map':{title:'人生地图探索 ONLINE',head:'《地图探索编辑部》青年原创音乐企划',icon:'note',art:'life-map/cover.svg',theme:'lavender',copy:'如果迷茫是一个没有攻略的关卡呢？原企划拟邀不同背景的年轻音乐人，用各自的曲风记录「不知道下一步」的时刻，而不是提供一条标准路线。',build:'试玩里，你可以探索不同的人生路线、挑战四轨音游，最后生成一张写着自己故事的信号卡。',note:'个人概念与可玩原型，非已上线的音乐活动，不代表艺人参与或合作。'},
  game:{title:'第二意志 · 报岸',head:'游戏世界观与叙事设计',icon:'gamepad',pages:19,art:'game.webp',theme:'blue',
  copy:'临湾，2043 年。神经接入的第 317 天，林序迎来最后一个早班。如果角色记得你从未做过的事，谁在掌握这具身体？',
